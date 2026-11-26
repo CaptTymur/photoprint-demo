@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.length >= 12",
+        ".write": "$room.length >= 12",
+        "orders": {
+          "$order": {
+            ".validate": "!newData.exists() || (newData.hasChildren(['id', 'number', 'createdAt']) && newData.child('number').isString() && newData.child('number').val().length < 16)"
+          }
+        },
+        "photos": {
+          "$order": {
+            "$photo": {
+              ".validate": "!newData.exists() || (newData.child('data').isString() && newData.child('data').val().length < 1500000 && newData.child('thumb').val().length < 80000)"
+            }
+          }
+        }
+      }
+    }
+  }
+}
