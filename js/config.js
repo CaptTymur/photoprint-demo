@@ -6,7 +6,7 @@ export const CONFIG = {
   },
   currency: '₾',
   // Shared storage (Firebase Realtime Database, REST). null = single-device mode (browser storage only).
-  dbUrl: null,
+  dbUrl: 'https://photoprint-demo-4b7318-default-rtdb.europe-west1.firebasedatabase.app',
   pricesAreDemo: true,
   formats: [
     { id: '9x13', w: 9, h: 13, price: 0.5 },
