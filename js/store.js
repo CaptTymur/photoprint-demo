@@ -116,7 +116,10 @@ class SharedStore extends Base {
     const es = new EventSource(`${this.base}/${node}.json`);
     const handle = (merge) => (ev) => {
       const { path, data } = JSON.parse(ev.data);
-      this[node] = applyAtPath(this[node], path, data, merge) || {};
+      if (merge && data && typeof data === 'object') {
+        // patch: every key (possibly a deep "a/b" path) replaces the value at that location
+        for (const [k, v] of Object.entries(data)) this[node] = applyAtPath(this[node], `${path}/${k}`, v, false) || {};
+      } else this[node] = applyAtPath(this[node], path, data, false) || {};
       this.got[node] = true; this.online = true;
       if (this.got.orders && this.got.mail) this.emit();
     };
